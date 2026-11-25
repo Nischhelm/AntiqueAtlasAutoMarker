@@ -35,6 +35,7 @@ public class BiomeDetectorConfig {
             "",
             "Condition fields:",
             "  type: BIOME (biome ids), BIOME_TYPE (biome dictionary types), BLOCK (block ids), BELOW_GROUND (top is more than yRelative blocks below the average ground level of the world)",
+            "        or a type added with CraftTweaker via mods.antiqueatlasautomarker.BiomeDetectors.addCondition",
             "  negate: inverts the condition",
             "  values: matches if any value matches. Ids of mods that aren't loaded are ignored, rules that can't match without them too",
             "  yLookupType: BLOCK only. ABSOLUTE: yRelative is the height. TOP: yRelative is an offset to the height map top, which is the lowest block above all light blocking blocks",

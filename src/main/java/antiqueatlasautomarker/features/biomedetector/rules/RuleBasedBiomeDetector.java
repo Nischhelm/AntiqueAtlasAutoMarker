@@ -138,7 +138,7 @@ public class RuleBasedBiomeDetector extends BiomeDetectorBase {
     }
 
     @FunctionalInterface
-    interface Condition {
+    public interface Condition {
         boolean test(Chunk chunk, int x, int z, int top, @Nullable Biome biome, int groundLevel);
     }
 }

@@ -12,10 +12,24 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 /** Compiles the rulesets of BiomeDetectorConfig on first use */
 public class BiomeDetectorRules {
+    private static final Set<String> BUILT_IN_TYPES = new HashSet<>(Arrays.asList("BIOME", "BIOME_TYPE", "BLOCK", "BELOW_GROUND"));
+    private static final Map<String, Function<DetectorRule.Condition, RuleBasedBiomeDetector.Condition>> CUSTOM_TYPES = new ConcurrentHashMap<>();
     private static volatile Map<String, RuleBasedBiomeDetector> detectors = null;
+
+    public static boolean isBuiltInType(String type) {
+        return BUILT_IN_TYPES.contains(type.toUpperCase(Locale.ROOT));
+    }
+
+    /** The factory gets called once per condition of that type in the config. Negate is applied afterwards */
+    public static void registerConditionType(String type, Function<DetectorRule.Condition, RuleBasedBiomeDetector.Condition> factory) {
+        CUSTOM_TYPES.put(type.toUpperCase(Locale.ROOT), factory);
+        invalidate();
+    }
 
     public static void invalidate() {
         detectors = null;
@@ -132,8 +146,11 @@ public class BiomeDetectorRules {
                 compiled = (chunk, x, z, top, biome, groundLevel) -> top < groundLevel - depth;
                 break;
             }
-            default:
-                throw new IllegalArgumentException("unknown condition type " + condition.type);
+            default: {
+                Function<DetectorRule.Condition, RuleBasedBiomeDetector.Condition> factory = CUSTOM_TYPES.get(condition.type.toUpperCase(Locale.ROOT));
+                if (factory == null) throw new IllegalArgumentException("unknown condition type " + condition.type);
+                compiled = factory.apply(condition);
+            }
         }
 
         if (!condition.negate) return compiled;

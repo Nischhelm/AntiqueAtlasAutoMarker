@@ -70,4 +70,14 @@ public class FixConfig {
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.structurewatchers.json", defaultValue = true)
     public boolean fixStructureWatchers = true;
+
+    @Config.Comment({
+            "Antique Atlas stores the ids of custom tiles (villages, nether fortresses, modded structures, ...) globally in tileids.json and overwrites them with the ids of any server you join.",
+            "Worlds only save the ids though, so after playing on a server, tiles in a singleplayer world can show up as completely different tiles.",
+            "Set to true to save the tile ids per world. Worlds that don't have saved tile ids yet use the ones from tileids.json."
+    })
+    @Config.Name("Save Tile Ids per World")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.tileidsperworld.json", defaultValue = true)
+    public boolean tileIdsPerWorld = true;
 }

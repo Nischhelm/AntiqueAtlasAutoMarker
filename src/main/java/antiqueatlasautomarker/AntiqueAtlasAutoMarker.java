@@ -9,6 +9,7 @@ import antiqueatlasautomarker.features.custombiometiles.*;
 import antiqueatlasautomarker.features.displayotherplayers.OtherPlayersDataHandler;
 import antiqueatlasautomarker.handlers.PlayerLogoutHandler;
 import antiqueatlasautomarker.features.structuremarkers.compat.RuinsHandler;
+import antiqueatlasautomarker.features.tileidsperworld.TileIdsWorldData;
 import antiqueatlasautomarker.proxy.CommonProxy;
 import meldexun.betterconfig.api.BetterConfigManager;
 import net.minecraftforge.common.MinecraftForge;
@@ -16,6 +17,7 @@ import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
@@ -49,6 +51,7 @@ public class AntiqueAtlasAutoMarker {
         if(ConfigHandler.fixes.sendToAllHolding) MinecraftForge.EVENT_BUS.register(PlayerLogoutHandler.class);
         if(Loader.isModLoaded("ruins")) MinecraftForge.EVENT_BUS.register(RuinsHandler.class);
         if(Loader.isModLoaded("crafttweaker")) MinecraftForge.EVENT_BUS.register(CT_BiomeDetectorEvent.CT_EventForwarder.class);
+        if(ConfigHandler.fixes.tileIdsPerWorld) MinecraftForge.EVENT_BUS.register(TileIdsWorldData.class);
         PROXY.preInit();
     }
 
@@ -71,6 +74,11 @@ public class AntiqueAtlasAutoMarker {
         }
 
         if(configWasChangedInternally) BetterConfigManager.sync(Tags.MODID);
+    }
+
+    @Mod.EventHandler
+    public void loadComplete(FMLLoadCompleteEvent event) {
+        if(ConfigHandler.fixes.tileIdsPerWorld) TileIdsWorldData.snapshotDefaults();
     }
 
     @Mod.EventHandler

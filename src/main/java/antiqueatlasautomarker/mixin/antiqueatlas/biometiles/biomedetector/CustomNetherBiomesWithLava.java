@@ -72,14 +72,15 @@ public abstract class CustomNetherBiomesWithLava extends BiomeDetectorBase {
         int retValue = meanBiomeId;
 
         int lavaId = ExtTileIdMap.instance().getPseudoBiomeID(ExtTileIdMap.TILE_LAVA);
+        int wallId = NetherTiles.getWallId();
         if(wallOccurrences > lavaOccurrences && wallOccurrences >= meanBiomeOccurences) //mostly wall
-            retValue = NetherTiles.WALL;
+            retValue = wallId;
         else if(lavaOccurrences >= meanBiomeOccurences) //mostly lava
             retValue = lavaId;
 
         BiomeDetectorEvent event = new BiomeDetectorEvent(chunk, retValue);
         event.setCountAndIdFor("lava", lavaId, lavaOccurrences);
-        event.setCountAndIdFor("wall", NetherTiles.WALL, wallOccurrences);
+        event.setCountAndIdFor("wall", wallId, wallOccurrences);
         event.setCountAndIdFor("biome", meanBiomeId, meanBiomeOccurences);
 
         MinecraftForge.EVENT_BUS.post(event);

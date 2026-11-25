@@ -11,7 +11,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 
 public class BetterEndCompat {
-    public static int BE_ICE_STARFIELD_VOID;
+    private static final String ICE_STARFIELD_VOID = "BE_ICE_STARFIELD_VOID";
+
+    public static int getIceStarfieldVoidId(){
+        return ExtTileIdMap.instance().getPseudoBiomeID(ICE_STARFIELD_VOID);
+    }
 
     public static Biome getIceStarfieldBiome(){
         return ModBiomes.ICE_STARFIELD.getBiome();
@@ -30,7 +34,7 @@ public class BetterEndCompat {
         TextureSet foggyMushroomland = new TextureSet("BE_FOGGY_MUSHROOMLAND", tileLoc("foggy_mushroomland"));
         TextureSet glowingGrasslands = new TextureSet("BE_GLOWING_GRASSLANDS", tileLoc("glowing_grasslands"));
         TextureSet iceStarfield = new TextureSet("BE_ICE_STARFIELD", tileLoc("ice_starfield"), tileLoc("ice_starfield2"));
-        TextureSet iceStarfieldVoid = new TextureSet("BE_ICE_STARFIELD_VOID", tileLoc("ice_starfield_void"), Textures.TILE_END_VOID).stitchToMutual(TextureSet.END_VOID);
+        TextureSet iceStarfieldVoid = new TextureSet(ICE_STARFIELD_VOID, tileLoc("ice_starfield_void"), Textures.TILE_END_VOID).stitchToMutual(TextureSet.END_VOID);
         TextureSet lanternWoods = new TextureSet("BE_LANTERN_WOODS", tileLoc("lantern_woods"));
         TextureSet megalake = new TextureSet("BE_MEGALAKE", tileLoc("megalake"));
         TextureSet megalakeGrove = new TextureSet("BE_MEGALAKE_GROVE", tileLoc("megalake_grove"), tileLoc("megalake_grove"), tileLoc("megalake_grove2"));
@@ -51,7 +55,7 @@ public class BetterEndCompat {
         registerTextureIfPresent(api, ModBiomes.GLOWING_GRASSLANDS.getBiome(), glowingGrasslands);
         registerTextureIfPresent(api, ModBiomes.FOGGY_MUSHROOMLAND.getBiome(), foggyMushroomland);
         registerTextureIfPresent(api, ModBiomes.ICE_STARFIELD.getBiome(), iceStarfield);
-        BE_ICE_STARFIELD_VOID = registerCustomVoidTexture(api, iceStarfieldVoid);
+        registerCustomVoidTexture(api, iceStarfieldVoid);
         registerTextureIfPresent(api, ModBiomes.LANTERN_WOODS.getBiome(), lanternWoods);
         registerTextureIfPresent(api, ModBiomes.MEGALAKE.getBiome(), megalake);
         registerTextureIfPresent(api, ModBiomes.MEGALAKE_GROVE.getBiome(), megalakeGrove);
@@ -68,10 +72,10 @@ public class BetterEndCompat {
         if(biome.getRegistryName() != null) BiomeTileRegistration.setBiomeTexture(api, biome, texture);
     }
 
-    private static int registerCustomVoidTexture(TileAPI api, TextureSet set){
+    private static void registerCustomVoidTexture(TileAPI api, TextureSet set){
         api.registerTextureSet(set);
         api.setCustomTileTexture(set.name, set);
-        return ExtTileIdMap.instance().getOrCreatePseudoBiomeID(set.name);
+        ExtTileIdMap.instance().getOrCreatePseudoBiomeID(set.name);
     }
 
     private static ResourceLocation tileLoc(String tileName){

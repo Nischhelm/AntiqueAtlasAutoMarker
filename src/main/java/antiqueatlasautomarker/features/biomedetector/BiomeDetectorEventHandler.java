@@ -16,7 +16,7 @@ public class BiomeDetectorEventHandler {
             case 1:
                 if(ModCompat.betterEnd.isLoaded() && ConfigHandler.tiles.purpleVoid) {
                     if (event.getChosenType().equals("void") && event.getMainBiome() == BetterEndCompat.getIceStarfieldBiome())
-                        event.setChosenBiomeId(BetterEndCompat.BE_ICE_STARFIELD_VOID);
+                        event.setChosenBiomeId(BetterEndCompat.getIceStarfieldVoidId());
                 }
                 break;
             case 0:

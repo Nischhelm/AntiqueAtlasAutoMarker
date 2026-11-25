@@ -10,7 +10,6 @@ import net.minecraft.init.Biomes;
 import net.minecraft.util.ResourceLocation;
 
 public class NetherTiles {
-    public static int WALL = -1;
     public static TextureSet HELL_TEXTURE;
 
     public static void registerTiles(){
@@ -18,7 +17,7 @@ public class NetherTiles {
 
         HELL_TEXTURE = new TextureSet("CUSTOM_HELL", tileLoc("hell")); //Normal nether
 
-        WALL = registerCustomTexture(api, TextureSet.CAVE_WALLS);
+        registerCustomTexture(api, TextureSet.CAVE_WALLS);
         BiomeTileRegistration.setBiomeTexture(api, Biomes.HELL, HELL_TEXTURE);
 
         if(ConfigHandler.tiles.netherTilesWithShore) {
@@ -27,10 +26,14 @@ public class NetherTiles {
         }
     }
 
-    private static int registerCustomTexture(TileAPI api, TextureSet set){
+    public static int getWallId(){
+        return ExtTileIdMap.instance().getPseudoBiomeID(TextureSet.CAVE_WALLS.name);
+    }
+
+    private static void registerCustomTexture(TileAPI api, TextureSet set){
         api.registerTextureSet(set);
         api.setCustomTileTexture(set.name, set);
-        return ExtTileIdMap.instance().getOrCreatePseudoBiomeID(set.name);
+        ExtTileIdMap.instance().getOrCreatePseudoBiomeID(set.name);
     }
 
     private static ResourceLocation[] tileLoc(String tileName){

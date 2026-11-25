@@ -3,6 +3,7 @@ package antiqueatlasautomarker.config;
 import meldexun.betterconfig.api.ConfigMigrationHelper;
 import meldexun.betterconfig.api.tree.*;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
+import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 
 import javax.annotation.Nullable;
 import java.util.function.Function;
@@ -11,6 +12,15 @@ public class ConfigMigrator {
     public static <T extends IConfigContext<T>> void handleMigration(IConfigCategory<T> general, T context, ArtifactVersion fileVersion) {
         if (general.getElements().isEmpty() && general.getSubCategories().isEmpty()) return; //fresh start, no cfg file -> no migration
         if (fileVersion == null && !general.getSubCategories().containsKey("auto marking")) migrateTo1_0(general, context); // migrate from pre cfgVers 1.0 where there was no version entry yet
+        if (fileVersion == null || fileVersion.compareTo(new DefaultArtifactVersion("1.1")) < 0) migrateTo1_1(general);
+    }
+
+    private static <T extends IConfigContext<T>> void migrateTo1_1(IConfigCategory<T> general) {
+        // Hardcoded Nether & End detection got replaced by the rule-based detection
+        IConfigCategory<T> tiles = general.getSubCategories().get("antique atlas tiles");
+        if (tiles == null || !tiles.getElements().containsKey("Nether & End Biome Detection")) return;
+        tiles.getElements().remove("Rule-based Biome Detection"); // a default value written by a 1.0 file would block the rename
+        renameElement(tiles, "Nether & End Biome Detection", "Rule-based Biome Detection");
     }
 
     private static <T extends IConfigContext<T>> void migrateTo1_0(IConfigCategory<T> general, T context) {

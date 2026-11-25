@@ -146,21 +146,20 @@ public class TileConfig {
     public EnumTextureSetArtist useColorisedVanillaTiles = EnumTextureSetArtist.ARTSY;
     public enum EnumTextureSetArtist{ ARTSY, GOLRITH, BOTH, NONE}
 
-    @Config.Comment("Will modify end void to display as slightly purple. Requires \"Modify Nether+End Biome Detection\"")
+    @Config.Comment("Will modify end void to display as slightly purple. Requires \"Rule-based Biome Detection\"")
     @Config.Name("Purple End Void")
     @Config.RequiresMcRestart
     public boolean purpleVoid = true;
 
     @Config.Comment({
-            "Modifies Biome Tile Detectors for Nether and End to also check for biomes.",
-            "By default, Antique Atlas just checks for lava, ground and wall in nether, and void, plants, ground in end.",
-            "This mixin allows to modify the tiles of these dimensions by nether/end biome when using for example NetherAPI.",
-            "This also propagates an event (BiomeDetectorEvent, has CraftTweaker impl.) to further specify the chosen tile"
+            "Replaces the Antique Atlas biome detectors with configurable rulesets per dimension, defined in config/aaam_biomedetectors.cfg",
+            "The default rulesets also check for biomes in Nether and End, for example when using NetherAPI.",
+            "This also propagates BiomeDetectorEvent (has CraftTweaker impl.), with the rule names as count types"
     })
-    @Config.Name("Nether & End Biome Detection")
+    @Config.Name("Rule-based Biome Detection")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.tiles.custom_nether_end_biomes.json", defaultValue = true)
-    public boolean modifyBiomeDetection = true;
+    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.tiles.biomedetectorrules.json", defaultValue = true)
+    public boolean ruleBasedBiomeDetection = true;
 
     @Config.Comment("Stitching to null (undiscovered chunks) was meant to exist in Antique Atlas but never correctly implemented. AAAM fixes it. \n" +
             "Add texture set names here to make them stitch to null.\n" +

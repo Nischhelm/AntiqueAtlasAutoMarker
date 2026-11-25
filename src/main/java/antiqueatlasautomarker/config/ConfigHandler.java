@@ -3,6 +3,7 @@ package antiqueatlasautomarker.config;
 import antiqueatlasautomarker.Tags;
 import antiqueatlasautomarker.config.data.AutoMarkSetting;
 import antiqueatlasautomarker.config.folders.*;
+import antiqueatlasautomarker.features.biomedetector.rules.BiomeDetectorRules;
 import meldexun.betterconfig.api.BetterConfig;
 import meldexun.betterconfig.api.BetterConfigManager;
 import meldexun.betterconfig.api.LoadEarly;
@@ -52,6 +53,7 @@ public class ConfigHandler {
 			if(event.getModID().equals(Tags.MODID)) {
 				BetterConfigManager.sync(Tags.MODID);
 				registerMapAutoMarkSettings();
+				BiomeDetectorRules.invalidate();
 			}
 		}
 	}

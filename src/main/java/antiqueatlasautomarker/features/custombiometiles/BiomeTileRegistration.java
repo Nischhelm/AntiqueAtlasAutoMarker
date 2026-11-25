@@ -34,7 +34,7 @@ public class BiomeTileRegistration {
     public static void registerBiomeTiles() {
         if (registered) return;
         registered = true;
-        if (ConfigHandler.tiles.modifyBiomeDetection) NetherTiles.registerTiles();
+        if (ConfigHandler.tiles.ruleBasedBiomeDetection) NetherTiles.registerTiles();
         if (ConfigHandler.tiles.useColorisedDefiledLandsTiles && Loader.isModLoaded("defiledlands")) DefiledLandsCompat.registerTiles();
         if (ConfigHandler.tiles.useColorisedTraverseTiles && Loader.isModLoaded("traverse")) TraverseCompat.registerTiles();
         if (ConfigHandler.tiles.useColorisedThaumcraftTiles && Loader.isModLoaded("thaumcraft")) ThaumcraftCompat.registerTiles();

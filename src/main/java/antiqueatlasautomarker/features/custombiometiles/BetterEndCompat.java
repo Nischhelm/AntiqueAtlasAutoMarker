@@ -1,5 +1,6 @@
 package antiqueatlasautomarker.features.custombiometiles;
 
+import antiqueatlasautomarker.config.ConfigHandler;
 import hunternif.mc.atlas.AntiqueAtlasMod;
 import hunternif.mc.atlas.api.AtlasAPI;
 import hunternif.mc.atlas.api.TileAPI;
@@ -12,14 +13,6 @@ import net.minecraft.world.biome.Biome;
 
 public class BetterEndCompat {
     private static final String ICE_STARFIELD_VOID = "BE_ICE_STARFIELD_VOID";
-
-    public static int getIceStarfieldVoidId(){
-        return ExtTileIdMap.instance().getPseudoBiomeID(ICE_STARFIELD_VOID);
-    }
-
-    public static Biome getIceStarfieldBiome(){
-        return ModBiomes.ICE_STARFIELD.getBiome();
-    }
 
     public static void registerTiles(){
         TileAPI api = AtlasAPI.getTileAPI();
@@ -55,7 +48,7 @@ public class BetterEndCompat {
         registerTextureIfPresent(api, ModBiomes.GLOWING_GRASSLANDS.getBiome(), glowingGrasslands);
         registerTextureIfPresent(api, ModBiomes.FOGGY_MUSHROOMLAND.getBiome(), foggyMushroomland);
         registerTextureIfPresent(api, ModBiomes.ICE_STARFIELD.getBiome(), iceStarfield);
-        registerCustomVoidTexture(api, iceStarfieldVoid);
+        if (ConfigHandler.tiles.purpleVoid) registerCustomVoidTexture(api, iceStarfieldVoid);
         registerTextureIfPresent(api, ModBiomes.LANTERN_WOODS.getBiome(), lanternWoods);
         registerTextureIfPresent(api, ModBiomes.MEGALAKE.getBiome(), megalake);
         registerTextureIfPresent(api, ModBiomes.MEGALAKE_GROVE.getBiome(), megalakeGrove);

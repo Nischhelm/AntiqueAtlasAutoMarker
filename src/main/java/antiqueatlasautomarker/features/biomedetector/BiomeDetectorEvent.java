@@ -11,13 +11,13 @@ import java.util.Set;
 
 /**
  * Used to change what TextureSet tile to use for a specific chunk. Negative chosenBiomeIds signify ExtTiles
- * counts has various counts that were used to determine what tile to use.
+ * counts has the counts per rule name of the detector rulesets in aaam_biomedetectors.cfg. With the default rulesets:
  *  - Overworld: ravine, lava, water, biome
  *  - Nether: lava, wall, biome
  *  - End: void, endstone, chorus, biome
- * Where "biome" always stores the biome id of the biome that is most common in that chunk
+ * Where "biome" stores the biome id of the biome that is most common in that chunk
  * Nether shows LAVA when there's mostly lava at y=31 and CAVE_WALLS (wall) when there's mostly full blocks (not air) at y=50
- * In The End in custom biomes "chorus" and "endstone" will always be 0
+ * In The End "chorus" and "endstone" only count in minecraft:sky
  */
 public class BiomeDetectorEvent extends ChunkEvent {
     private final Map<String, Integer> counts = new HashMap<>();

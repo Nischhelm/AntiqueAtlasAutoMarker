@@ -3,6 +3,7 @@ package antiqueatlasautomarker;
 import antiqueatlasautomarker.command.AAAMCommand;
 import antiqueatlasautomarker.compat.ModCompat;
 import antiqueatlasautomarker.features.biomedetector.compat.CT_BiomeDetectorEvent;
+import antiqueatlasautomarker.features.biomedetector.rules.BiomeDetectorRules;
 import antiqueatlasautomarker.config.ConfigHandler;
 import antiqueatlasautomarker.config.folders.TileConfig;
 import antiqueatlasautomarker.features.custombiometiles.*;
@@ -84,5 +85,6 @@ public class AntiqueAtlasAutoMarker {
     @Mod.EventHandler
     public void serverInit(FMLServerStartingEvent event) {
         event.registerServerCommand(new AAAMCommand());
+        BiomeDetectorRules.invalidate(); //biomes can differ per world (OTG)
     }
 }

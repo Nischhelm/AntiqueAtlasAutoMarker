@@ -48,7 +48,7 @@ public class BiomeDetectorEvent extends ChunkEvent {
             if (id >= 0) this.chosenType = "biome";
             else {
                 if (this.ids.containsValue(id)) {
-                    for (Map.Entry<String, Integer> entry : this.counts.entrySet())
+                    for (Map.Entry<String, Integer> entry : this.ids.entrySet())
                         if (entry.getValue() == id) {
                             this.chosenType = entry.getKey();
                             return;

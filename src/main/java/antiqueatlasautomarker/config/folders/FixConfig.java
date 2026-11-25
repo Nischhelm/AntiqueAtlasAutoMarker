@@ -80,4 +80,10 @@ public class FixConfig {
     @Config.RequiresMcRestart
     @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.tileidsperworld.json", defaultValue = true)
     public boolean tileIdsPerWorld = true;
+
+    @Config.Comment("Tiles with biome ids that don't exist (for example biomes of removed mods) make Antique Atlas log \"Biome is null\" every frame. This fixes it.")
+    @Config.Name("Fix Null Biome Log Spam")
+    @Config.RequiresMcRestart
+    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.nullbiome.json", defaultValue = true)
+    public boolean fixNullBiomeSpam = true;
 }

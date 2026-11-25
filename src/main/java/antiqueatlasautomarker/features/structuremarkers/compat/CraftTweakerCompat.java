@@ -3,6 +3,7 @@ package antiqueatlasautomarker.features.structuremarkers.compat;
 import antiqueatlasautomarker.Tags;
 import antiqueatlasautomarker.api.StructureMarkersAPI;
 import crafttweaker.CraftTweakerAPI;
+import crafttweaker.annotations.ZenDoc;
 import crafttweaker.annotations.ZenRegister;
 import net.minecraft.world.World;
 import net.minecraftforge.common.DimensionManager;
@@ -12,21 +13,10 @@ import stanhebben.zenscript.annotations.ZenMethod;
 
 @SuppressWarnings("unused")
 @ZenRegister
+@ZenDoc("Adds structure markers from scripts")
 @ZenClass(Tags.MODID+".StructureMarker")
 public class CraftTweakerCompat {
-    /**
-     * Puts a structure marker at the specified location in the Structure Marker list for people to discover
-     *
-     * @param dimension dimension ID (0 for overworld)
-     * @param x coordinate of the structure
-     * @param z coordinate of the structure
-     * @param markerType valid marker types can be found in config/antiqueatlas/markers.json
-     * @param markerLabel appears when hovering over the marker
-     * Example:
-     * <pre>
-     *     StructureMarker.markStructure(0, 100, 200, "diamond", "Some Structure");
-     * </pre>
-     */
+    @ZenDoc("Puts a structure marker at x/z in the given dimension id into the structure marker list for players to discover. Marker types are in config/antiqueatlas/markers.json, the label shows when hovering over the marker. Example: StructureMarker.markStructure(0, 100, 200, \"diamond\", \"Some Structure\")")
     @ZenMethod
     public static void markStructure(int dimension, int x, int z, String markerType, String markerLabel) {
         if (FMLCommonHandler.instance().getEffectiveSide().isClient()) return;

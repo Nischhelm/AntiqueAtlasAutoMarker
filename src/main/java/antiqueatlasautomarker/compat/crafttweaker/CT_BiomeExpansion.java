@@ -9,6 +9,7 @@ import stanhebben.zenscript.annotations.ZenExpansion;
 import stanhebben.zenscript.annotations.ZenMethod;
 
 @ZenRegister
+@ZenDoc("Adds isRegistered to IBiome")
 @ZenExpansion("crafttweaker.world.IBiome")
 public class CT_BiomeExpansion {
     @ZenDoc("Used to check if the biome and the biomes registry name actually exist, as .id gets the string directly")

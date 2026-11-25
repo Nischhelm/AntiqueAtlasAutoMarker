@@ -71,7 +71,8 @@ public class CT_BiomeDetectorEvent implements IWorldEvent {
     @ZenMethod
     @ZenGetter("mainBiome")
     public IBiome getMainBiome() {
-        return new MCBiome(this.internal.getMainBiome());
+        Biome biome = this.internal.getMainBiome();
+        return biome == null ? null : new MCBiome(biome);
     }
 
     @ZenMethod

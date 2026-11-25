@@ -14,6 +14,7 @@ import crafttweaker.mc1120.world.MCBiome;
 import hunternif.mc.atlas.ext.ExtTileIdMap;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import stanhebben.zenscript.annotations.ZenClass;
@@ -53,7 +54,8 @@ public class CT_BiomeDetectorEvent implements IWorldEvent {
     @ZenDoc("Block at the height map top of the given column inside the chunk (0-15)")
     @ZenMethod
     public IBlock getTopBlock(int x, int z){
-        return CraftTweakerMC.getBlock(this.internal.getWorld(), x, this.internal.getChunk().getHeightValue(x, z), z);
+        Chunk chunk = this.internal.getChunk();
+        return CraftTweakerMC.getBlock(this.internal.getWorld(), chunk.x << 4 | x, chunk.getHeightValue(x, z), chunk.z << 4 | z);
     }
 
     @ZenDoc("Biome id (negative for pseudo tiles) the count type counted most, -1 if the type has no count")

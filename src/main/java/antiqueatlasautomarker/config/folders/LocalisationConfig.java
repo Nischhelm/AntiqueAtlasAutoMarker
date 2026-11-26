@@ -1,11 +1,20 @@
 package antiqueatlasautomarker.config.folders;
 
+import antiqueatlasautomarker.Tags;
+import antiqueatlasautomarker.config.ConfigHandler;
+import fermiumbooter.FermiumRegistryAPI;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class LocalisationConfig {
+    static {
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.vanilla.localisation.json", () -> !ConfigHandler.automark.localisation.langKeys.isEmpty());
+    }
+
     @Config.Comment("If there is both a lang key translation in the lang file and one in the default lang key config here, prioritise the config one. Enable this to adjust your localised marker labels")
     @Config.Name("Prioritise Config Lang Keys")
     public boolean prioritiseConfigLangKeys = false;

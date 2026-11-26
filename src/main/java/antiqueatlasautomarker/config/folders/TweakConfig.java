@@ -13,7 +13,7 @@ public class TweakConfig {
     })
     @Config.Name("Show Position of Other Players")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.showotherplayers.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.showotherplayers.json", defaultValue = true)
     public boolean showOtherPlayers = true;
 
     @Config.Comment("If \"Show Position of Other Players\" is enabled, enabling this will always show other players as player heads, instead of player arrows")
@@ -31,7 +31,7 @@ public class TweakConfig {
     })
     @Config.Name("Add Atlas Keybinds and Buttons")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.keybinds.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.keybinds.json", defaultValue = true)
     public boolean addKeybinds = true;
 
     @Config.Comment("Will allow to hide specific marker types when clicking on \"Hide markers\" in Atlas GUI. \n" +
@@ -49,13 +49,13 @@ public class TweakConfig {
     @Config.Comment("When putting a new marker on your atlas, will render the marker types to select from in a 7x3 box that scrolls vertically instead of a horizontal scroll area.")
     @Config.Name("Scroll Marker Types Vertically")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.selectmarkersvertically.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.selectmarkersvertically.json", defaultValue = true)
     public boolean verticalScrolling = true;
 
     @Config.Comment("Shift clicking on a marker with the eraser tool will offer to delete all matching (type+label) markers. Confirm by clicking on link sent in chat.")
     @Config.Name("Shift Delete Matching Markers")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.shiftdelete.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.overhaul.shiftdelete.json", defaultValue = true)
     public boolean shiftDeleteMarkers = true;
 
     @Config.Comment({
@@ -65,7 +65,7 @@ public class TweakConfig {
     })
     @Config.Name("Select Waystone on map")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.mapselect.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.mapselect.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "waystones", desired = true, warnIngame = false, reason = "No issue, auto disabled")
     public boolean selectWaystoneOnMap = true;
 }

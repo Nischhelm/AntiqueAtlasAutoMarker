@@ -1,9 +1,18 @@
 package antiqueatlasautomarker.config.folders;
 
+import antiqueatlasautomarker.Tags;
+import antiqueatlasautomarker.config.ConfigHandler;
 import antiqueatlasautomarker.config.data.AutoMarkSetting;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class WaystonesConfig {
+    static {
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.waystones.wild.json", "waystones", () -> ConfigHandler.automark.waystones.wildWaystones.enabled);
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.waystones.activated.json", "waystones", () -> ConfigHandler.automark.waystones.activatedWaystones.enabled);
+    }
+
     @Config.Comment("Activated Waystones Marker Config")
     @Config.Name("Activated Waystones")
     public WaystoneData activatedWaystones = new WaystoneData(null, true, "antiqueatlas:waystone", "DEFAULT");

@@ -13,7 +13,7 @@ import java.util.LinkedHashMap;
 public class EnchantmentConfig {
     @Config.Comment("Set to false to never mark Enchantment Trades")
     @Config.Name("Enchantment Trade Marker Enabled")
-    @MixinConfig.MixinToggle(earlyMixin = "mixins.aaam.vanilla.enchantmentmarking.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.vanilla.enchantmentmarking.json", defaultValue = true)
     public boolean enabled = true;
 
     @Config.Comment("Mark Enchantment Trades with this Marker Type")

@@ -12,6 +12,7 @@ import antiqueatlasautomarker.handlers.PlayerLogoutHandler;
 import antiqueatlasautomarker.features.structuremarkers.compat.RuinsHandler;
 import antiqueatlasautomarker.features.tileidsperworld.TileIdsWorldData;
 import antiqueatlasautomarker.proxy.CommonProxy;
+import fermiumbooter.FermiumBooter;
 import meldexun.betterconfig.api.BetterConfigManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Loader;
@@ -29,7 +30,7 @@ import net.minecraftforge.fml.relauncher.Side;
         version = Tags.VERSION,
         name = Tags.NAME,
         dependencies =
-                "required-after:fermiumbooter@[1.5.2,);" +
+                "required-after:fermiumbooter@[1.6.4,);" +
                 "required-after:antiqueatlas;" +
                 "required:betterconfig@[1.3.0,)",
         acceptableRemoteVersions = "*"

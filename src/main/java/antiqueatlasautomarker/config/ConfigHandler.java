@@ -4,6 +4,7 @@ import antiqueatlasautomarker.Tags;
 import antiqueatlasautomarker.config.data.AutoMarkSetting;
 import antiqueatlasautomarker.config.folders.*;
 import antiqueatlasautomarker.features.biomedetector.rules.BiomeDetectorRules;
+import fermiumbooter.FermiumRegistryAPI;
 import meldexun.betterconfig.api.BetterConfig;
 import meldexun.betterconfig.api.BetterConfigManager;
 import meldexun.betterconfig.api.LoadEarly;
@@ -17,6 +18,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 
 import java.util.Map;
+import java.util.function.Supplier;
 
 @BetterConfig(
 		modid = Tags.MODID,
@@ -44,6 +46,10 @@ public class ConfigHandler {
 	@Config.Comment("Internal Config")
 	@Config.Name("AAAM Internals")
 	@Order(4) public static InternalConfig internal = new InternalConfig();
+
+	public static void enqueueCompatMixin(String json, String modid, Supplier<Boolean> enabled) {
+		FermiumRegistryAPI.enqueueMixin(json, () -> enabled.get() && FermiumRegistryAPI.isModPresent(modid));
+	}
 
 	@SuppressWarnings("unused")
 	@Mod.EventBusSubscriber

@@ -5,6 +5,7 @@ import antiqueatlasautomarker.config.ConfigHandler;
 import antiqueatlasautomarker.config.data.CustomVillageTiles;
 import com.google.common.base.Predicate;
 import com.google.common.base.Predicates;
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import hunternif.mc.atlas.client.BiomeTextureMap;
 import hunternif.mc.atlas.client.TextureSet;
@@ -14,8 +15,15 @@ import net.minecraftforge.common.config.Config;
 
 import java.util.*;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class TileConfig {
+    static {
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.antiqueatlas.tiles.colorisedvanillatiles.json", () -> ConfigHandler.tiles.useColorisedVanillaTiles != EnumTextureSetArtist.NONE);
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.antiqueatlas.tiles.customvillagetiles.json", () -> !ConfigHandler.tiles.customVillageTiles.isEmpty());
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.antiqueatlas.tiles.autobiomerules.json", () -> !ConfigHandler.tiles.automaticTypeRules.isEmpty());
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.antiqueatlas.tiles.stitchtonull.json", () -> !ConfigHandler.tiles.stitchToNullSets.isEmpty());
+    }
+
     @Config.Comment("If a biome doesn't have BiomeTextureSets registered, its biome dictionary types will be used to assign it a textureset. \n" +
             "The rules provided here are matched against the given types in order. The first rule that matches will be used." +
             "This order means that rules with more rare sets of biometypes need to be defined farther up, it gets more generic farther down.\n" +
@@ -158,7 +166,7 @@ public class TileConfig {
     })
     @Config.Name("Rule-based Biome Detection")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.tiles.biomedetectorrules.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.tiles.biomedetectorrules.json", defaultValue = true)
     public boolean ruleBasedBiomeDetection = true;
 
     @Config.Comment("Stitching to null (undiscovered chunks) was meant to exist in Antique Atlas but never correctly implemented. AAAM fixes it. \n" +

@@ -14,7 +14,7 @@ public class OTGConfig {
 
     @Config.Comment("Set to false to disable OTG Auto Markers. You should not have to disable this unless an OTG update causes immediate issues.")
     @Config.Name("OTG Enabled")
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.otg.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.otg.json", defaultValue = true)
     @MixinConfig.CompatHandling(modid = "openterraingenerator", desired = true, warnIngame = false, reason = "No issue, auto disabled")
     @Config.RequiresMcRestart
     public boolean enabled = true;

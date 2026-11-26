@@ -19,7 +19,7 @@ public class MapGenStructuresConfig {
     })
     @Config.Name("Marking Enabled")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(earlyMixin = "mixins.aaam.vanilla.structures.json", defaultValue = false)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.vanilla.structures.json", defaultValue = false)
     public boolean enabled = false;
 
     @Config.Comment("Cannot add or remove entries. This fills automatically after a restart with \"Marking Enabled\"=true.")

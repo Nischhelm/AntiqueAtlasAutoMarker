@@ -1,11 +1,17 @@
 package antiqueatlasautomarker.config.folders;
 
 import antiqueatlasautomarker.Tags;
+import antiqueatlasautomarker.config.ConfigHandler;
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class FixConfig {
+    static {
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.antiqueatlas.overhaul.updateside.json", () -> ConfigHandler.fixes.updateSide != UpdateSide.DISABLE_MIXIN);
+    }
+
     @Config.Comment("AA Global Markers are buggy + laggy. Built-in global markers (village + end city) already get rerouted to AAAM structure markers. Keep this enabled to reroute any other modded markers to AAAM structure markers. Disabling this can lead to unexpected behavior.")
     @Config.Name("Reroute modded Global Markers")
     public boolean rerouteGlobalMarkers = true;
@@ -13,37 +19,37 @@ public class FixConfig {
     @Config.Comment("Antique Atlas sends packets to all players whenever anything is added to or removed from any atlas (markers/tiles). Set to true to only send packets to players with the modified atlas in inventory.")
     @Config.Name("Only send to all holding the atlas")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.sendtoallholding.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.sendtoallholding.json", defaultValue = true)
     public boolean sendToAllHolding = true;
 
     @Config.Comment("AA doesn't allocate the correct size for some packets which can lead to crashes. This fixes it.")
     @Config.Name("Fix DimensionUpdatePacket Crash")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.bytebufcrashfix.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.bytebufcrashfix.json", defaultValue = true)
     public boolean byteBufCrashFix = true;
 
     @Config.Comment("Whenever Antique Atlas checks for atlases in a players inventory it forgets to also check the offhand. Set to true to check offhand as well.")
     @Config.Name("Check offhand for atlases")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.offhand.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.offhand.json", defaultValue = true)
     public boolean checkOffhand = true;
 
     @Config.Comment("Antique Atlas uses a questionable regex to check if a marker label is a lang key (not allowing numbers for example), instead of using I18n.hasKey. It also only allows one parameter for parameterised lang keys. Both get fixed by this.")
     @Config.Name("Fix Atlas Marker Lang Keys")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.langkey.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.langkey.json", defaultValue = true)
     public boolean fixLangKeys = true;
 
     @Config.Comment("When combining atlases, the stack size of the output slot is not set correctly, resulting in a dupe. This fixes it.")
     @Config.Name("Fix Atlas Combining Recipe Dupe")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin  = "mixins.aaam.antiqueatlas.overhaul.recipedupe.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson  = "mixins.aaam.antiqueatlas.overhaul.recipedupe.json", defaultValue = true)
     public boolean fixCombiningRecipe = true;
 
     @Config.Comment("Marker data is sent in one packet per dimension, which can get really large and lag the server. Keep this enabled to send the markers in chunks of 100 markers per packet to reduce lag on player login.")
     @Config.Name("Marker data in smaller packets")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.markerpacketchunking.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.overhaul.markerpacketchunking.json", defaultValue = true)
     public boolean markerPacketChunking = true; //TODO: chunk it even more
 
     @Config.Comment({
@@ -68,7 +74,7 @@ public class FixConfig {
     })
     @Config.Name("Fix StructureWatcher Performance")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.structurewatchers.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.overhaul.structurewatchers.json", defaultValue = true)
     public boolean fixStructureWatchers = true;
 
     @Config.Comment({
@@ -78,12 +84,12 @@ public class FixConfig {
     })
     @Config.Name("Save Tile Ids per World")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.tileidsperworld.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.overhaul.tileidsperworld.json", defaultValue = true)
     public boolean tileIdsPerWorld = true;
 
     @Config.Comment("Tiles with biome ids that don't exist (for example biomes of removed mods) make Antique Atlas log \"Biome is null\" every frame. This fixes it.")
     @Config.Name("Fix Null Biome Log Spam")
     @Config.RequiresMcRestart
-    @MixinConfig.MixinToggle(lateMixin = "mixins.aaam.antiqueatlas.overhaul.nullbiome.json", defaultValue = true)
+    @MixinConfig.MixinToggle(mixinJson = "mixins.aaam.antiqueatlas.overhaul.nullbiome.json", defaultValue = true)
     public boolean fixNullBiomeSpam = true;
 }

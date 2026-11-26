@@ -1,12 +1,20 @@
 package antiqueatlasautomarker.config.folders;
 
+import antiqueatlasautomarker.Tags;
+import antiqueatlasautomarker.config.ConfigHandler;
 import antiqueatlasautomarker.config.data.AutoMarkSetting;
+import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class RoguelikeConfig extends AutoMarkSetting.Data {
+    static {
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.roguelikedungeons.json", "roguelike", () -> ConfigHandler.automark.roguelike.enabled);
+    }
+
     @Config.Comment("Use these to specify roguelike dungeon themes more specifically. Original name:Used name")
     @Config.Name("Default Theme Labels")
     public Map<String, String> defaultThemeNames = new LinkedHashMap<>();

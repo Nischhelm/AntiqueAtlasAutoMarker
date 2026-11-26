@@ -1,12 +1,29 @@
 package antiqueatlasautomarker.config.folders;
 
 import antiqueatlasautomarker.Tags;
+import antiqueatlasautomarker.config.ConfigHandler;
 import antiqueatlasautomarker.config.data.AutoMarkSetting;
+import fermiumbooter.FermiumBooter;
+import fermiumbooter.FermiumRegistryAPI;
 import fermiumbooter.annotations.MixinConfig;
 import net.minecraftforge.common.config.Config;
 
-@MixinConfig(name = Tags.MODID)
+@MixinConfig(name = Tags.MODID, classloadEarly = true)
 public class AutoMarkConfig {
+    static {
+        if(!FermiumBooter.NAME.equals("FermiumBooter"))
+            Tags.LOGGER.warn("Running on modified FermiumBooter. This is not recommended and can cause crashes. FermiumBooter is compatible with all known other Mixin providers.");
+
+        FermiumRegistryAPI.enqueueMixin("mixins.aaam.antiqueatlas.structuremarkers.json");
+
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.battletowers.json", "battletowers", () -> ConfigHandler.automark.battletowers.enabled);
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.doomlikedungeons.json", "dldungeonsjbg", () -> ConfigHandler.automark.doomlike.enabled);
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.dungeons2.json", "dungeons2", () -> ConfigHandler.automark.dungeons2.enabled);
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.quark.json", "quark", () -> ConfigHandler.automark.quark.enabled);
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.bettermineshafts.json", "bettermineshafts", () -> ConfigHandler.automark.bettermineshafts.enabled);
+        ConfigHandler.enqueueCompatMixin("mixins.aaam.lycanitesmobs.json", "lycanitesmobs", () -> ConfigHandler.automark.lycanitesmobs.enabled);
+    }
+
     @Config.Comment("OTG Config")
     @Config.Name("Open Terrain Generator")
     public OTGConfig otg = new OTGConfig();

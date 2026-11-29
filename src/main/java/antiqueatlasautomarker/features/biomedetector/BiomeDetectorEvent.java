@@ -39,7 +39,7 @@ public class BiomeDetectorEvent extends ChunkEvent {
         ids.put(type, tileId);
         counts.put(type, count);
         if(type.equals("biome") && tileId >= 0) this.mainBiome = Biome.getBiomeForId(tileId);
-        if(tileId == this.chosenBiomeId) this.chosenType = type;
+        if(tileId == this.chosenBiomeId && (count > 0 || this.chosenType == null)) this.chosenType = type;
     }
 
     public void setChosenBiomeId(int id) {

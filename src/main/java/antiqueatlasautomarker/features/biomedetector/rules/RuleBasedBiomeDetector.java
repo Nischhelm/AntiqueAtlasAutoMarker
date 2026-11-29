@@ -89,9 +89,21 @@ public class RuleBasedBiomeDetector extends BiomeDetectorBase {
             for (Map.Entry<Integer, Integer> entry : namedCounts.get(i).entrySet())
                 if (max == null || entry.getValue() > max.getValue()) max = entry;
             if (max != null) event.setCountAndIdFor(this.countNames.get(i), max.getKey(), max.getValue());
+            else {
+                int id = this.defaultIdFor(i, results);
+                if (id != ExtTileIdMap.NOT_FOUND) event.setCountAndIdFor(this.countNames.get(i), id, 0);
+            }
         }
         MinecraftForge.EVENT_BUS.post(event);
         return event.getChosenBiomeId();
+    }
+
+    /** Result of the first rule with that name that doesn't depend on the column, so scripts can still choose a name that matched nowhere */
+    private int defaultIdFor(int nameIndex, int[] results) {
+        for (int i = 0; i < results.length; i++)
+            if (this.rules.get(i).nameIndex == nameIndex && results[i] != COLUMN_BIOME && results[i] != ExtTileIdMap.NOT_FOUND)
+                return results[i];
+        return ExtTileIdMap.NOT_FOUND;
     }
 
     /** Ext tile ids are looked up on every scan since they can change between worlds */
